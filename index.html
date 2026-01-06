@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operating Systems - Sheet #2 Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .essay-question {
+            background-color: #ffebee;
+            border-left: 5px solid #e53935;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .essay-answer {
+            background-color: #e8f4fd;
+            border-left: 5px solid #1976d2;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+        }
+
+        .mcq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(550px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .mcq-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .mcq-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mcq-question {
+            color: #c62828;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .mcq-options {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .correct-answer {
+            background-color: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .mcq-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Operating Systems - Sheet #2 By / Gazaliano Web</h1>
+            <div class="subtitle">Comprehensive Solutions to Essay and MCQ Questions</div>
+        </div>
+            <div class="content">
+        <!-- Essay Questions Section -->
+        <div class="section">
+            <h2 class="section-title">Essay Questions & Solutions</h2>
+            
+            <!-- Essay Question 1 -->
+            <div class="essay-question">
+                Question 1: Explain the layered structure of a computer system. Describe the interaction between hardware, operating system, application programs, and users. Use examples to show how each layer depends on the others.
+            </div>
+            <div class="essay-answer">
+                <p>The computer system is structured in hierarchical layers to manage complexity and provide abstraction:</p>
+                
+                <p><strong>1. Hardware Layer:</strong> The foundation consisting of physical components like CPU, memory (RAM), storage devices, and I/O devices.</p>
+                
+                <p><strong>2. Operating System Layer:</strong> Sits directly above hardware, acting as an intermediary that manages hardware resources and provides services to upper layers.</p>
+                
+                <p><strong>3. Application Layer:</strong> Consists of programs like word processors, web browsers, and games that utilize OS services to perform specific tasks.</p>
+                
+                <p><strong>4. User Layer:</strong> The humans or other systems that interact with the computer through applications.</p>
+                
+                <p><strong>Interactions and Dependencies:</strong></p>
+                <ul>
+                    <li><strong>User → Application:</strong> A user opens a web browser (application) to visit a website.</li>
+                    <li><strong>Application → OS:</strong> The browser requests network access through the OS's network APIs.</li>
+                    <li><strong>OS → Hardware:</strong> The OS translates the network request into commands for the network interface card.</li>
+                    <li><strong>Hardware → OS:</strong> The NIC receives data and generates an interrupt to notify the OS.</li>
+                    <li><strong>OS → Application:</strong> The OS delivers the network data to the browser process.</li>
+                    <li><strong>Application → User:</strong> The browser displays the webpage to the user.</li>
+                </ul>
+                
+                <p><strong>Example:</strong> When a user saves a document in a word processor:
+                <ol>
+                    <li>The user clicks "Save" (User → Application)</li>
+                    <li>The word processor makes a system call to the OS (Application → OS)</li>
+                    <li>The OS's file system module interacts with the storage controller (OS → Hardware)</li>
+                    <li>The hard drive/SSD stores the data (Hardware operation)</li>
+                    <li>The OS confirms the operation is complete to the application (Hardware → OS → Application)</li>
+                    <li>The application shows a "Save successful" message to the user (Application → User)</li>
+                </ol>
+                Each layer depends on the layer below it for services while providing a simpler interface to the layer above.</p>
+            </div>
+            
+            <!-- Essay Question 2 -->
+            <div class="essay-question">
+                Question 2: Discuss the operational mechanisms that allow a computer system to handle concurrent processes. Include in your answer the roles of interrupts, device controllers, and Direct Memory Access (DMA).
+            </div>
+            <div class="essay-answer">
+                <p>Modern operating systems handle concurrent processes through several sophisticated mechanisms:</p>
+                
+                <p><strong>1. Process Scheduling:</strong> The OS uses scheduling algorithms to allocate CPU time among multiple ready processes, creating the illusion of parallelism on single-core systems and managing actual parallelism on multi-core systems.</p>
+                
+                <p><strong>2. Interrupts:</strong> Critical for handling concurrency:
+                <ul>
+                    <li><strong>Hardware Interrupts:</strong> Generated by I/O devices to signal completion of operations or need for attention.</li>
+                    <li><strong>Software Interrupts (Traps):</strong> Generated by programs to request OS services (system calls) or indicate errors.</li>
+                    <li>When an interrupt occurs, the CPU saves the current process state, services the interrupt via an interrupt handler, then resumes the interrupted process or switches to another.</li>
+                </ul>
+                </p>
+                
+                <p><strong>3. Device Controllers:</strong> Specialized processors that manage specific hardware devices (disk controllers, network interfaces, etc.). They:
+                <ul>
+                    <li>Handle low-level device operations independently</li>
+                    <li>Buffer data between devices and main memory</li>
+                    <li>Generate interrupts to signal operation completion</li>
+                    <li>Allow the CPU to continue executing other processes while I/O operations proceed</li>
+                </ul>
+                </p>
+                
+                <p><strong>4. Direct Memory Access (DMA):</strong> A crucial mechanism that enables high-performance I/O:
+                <ul>
+                    <li>Allows devices to transfer data directly to/from main memory without continuous CPU intervention</li>
+                    <li>The CPU only sets up the DMA transfer (source, destination, size) and is interrupted when complete</li>
+                    <li>While DMA transfer occurs, the CPU can execute other processes</li>
+                    <li>Essential for efficient handling of high-bandwidth devices like disks, network cards, and graphics cards</li>
+                </ul>
+                </p>
+                
+                <p><strong>5. Context Switching:</strong> The OS's ability to save a process's state and restore another's, facilitated by the mechanisms above.</p>
+                
+                <p><strong>Example Workflow:</strong> A process initiates a disk read → OS programs the disk controller → Controller uses DMA to transfer data to memory → Controller generates interrupt when done → OS handles interrupt, marks process as ready → Scheduler may then resume the process. Meanwhile, other processes continue executing during the disk operation and DMA transfer.</p>
+            </div>
+            
+            <!-- Essay Question 3 -->
+            <div class="essay-question">
+                Question 3: Compare and contrast multiprogramming and timesharing. Explain how these concepts enhance CPU utilization and user responsiveness, and illustrate their relationship with virtual memory.
+            </div>
+            <div class="essay-answer">
+                <p><strong>Multiprogramming:</strong> A technique where multiple processes are kept in memory simultaneously. When one process waits for I/O, the CPU switches to another process. Primary goal: <strong>maximize CPU utilization</strong> by keeping the CPU busy at all times.</p>
+                
+                <p><strong>Timesharing (Multitasking):</strong> An extension of multiprogramming where CPU time is divided into small slices (quantums) and allocated to multiple processes in rapid succession. Primary goal: <strong>provide interactive responsiveness</strong> to multiple users.</p>
+                
+                <p><strong>Comparison:</strong></p>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <tr style="background-color: #e3f2fd;">
+                        <th style="padding: 10px; border: 1px solid #bbb;">Aspect</th>
+                        <th style="padding: 10px; border: 1px solid #bbb;">Multiprogramming</th>
+                        <th style="padding: 10px; border: 1px solid #bbb;">Timesharing</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>Primary Goal</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Maximize CPU utilization</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Interactive user response</td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>Switching Trigger</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">I/O waits</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Time quantum expiration</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>User Experience</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Batch processing, no interaction</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Real-time interaction</td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>Time Scale</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Seconds to minutes</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Milliseconds</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Enhancing CPU Utilization:</strong> Both techniques improve CPU utilization by overlapping CPU execution with I/O operations of different processes. Instead of idling during I/O waits, the CPU works on other processes.</p>
+                
+                <p><strong>Enhancing User Responsiveness:</strong> Timesharing specifically addresses this through rapid context switching (typically 10-100ms quantums). Users perceive immediate response as the CPU attention is frequently returned to each process.</p>
+                
+                <p><strong>Relationship with Virtual Memory:</strong>
+                <ul>
+                    <li>Both multiprogramming and timesharing require multiple processes to reside in memory simultaneously</li>
+                    <li>Virtual memory extends this by giving each process the illusion of a large, private address space</li>
+                    <li>It allows more processes to be loaded than physical memory can hold (increased degree of multiprogramming)</li>
+                    <li>Pages can be swapped to disk when not needed, freeing RAM for active processes</li>
+                    <li>This enables timesharing systems to support many interactive users with large applications</li>
+                </ul>
+                Virtual memory is thus essential for effective implementation of both concepts in modern systems.</p>
+            </div>
+            
+            <!-- Essay Question 4 -->
+            <div class="essay-question">
+                Question 4: Analyze the importance of protection and security in modern operating systems. Describe how mechanisms such as user IDs, group IDs, privilege escalation, and dual-mode operation safeguard system integrity.
+            </div>
+            <div class="essay-answer">
+                <p><strong>Importance of Protection and Security:</strong> Modern OSs must protect system integrity, user data, and resources from both accidental errors and malicious attacks. Protection ensures processes don't interfere with each other or the OS. Security defends against unauthorized access and threats.</p>
+                
+                <p><strong>Key Protection and Security Mechanisms:</strong></p>
+                
+                <p><strong>1. Dual-Mode Operation:</strong>
+                <ul>
+                    <li>CPU has two modes: <strong>Kernel (Supervisor) mode</strong> and <strong>User mode</strong></li>
+                    <li>Privileged instructions (I/O, memory management) can only execute in kernel mode</li>
+                    <li>Prevents user programs from directly accessing hardware or OS data structures</li>
+                    <li>Mode switch occurs via system calls or interrupts, controlled by the OS</li>
+                </ul>
+                </p>
+                
+                <p><strong>2. User IDs (UIDs) and Group IDs (GIDs):</strong>
+                <ul>
+                    <li>Each user has a unique UID; users can belong to groups with GIDs</li>
+                    <li>Used for access control: files and resources have owner UID/GID and permission bits</li>
+                    <li>Enables discretionary access control (DAC) - owners control access to their resources</li>
+                    <li>System processes often run with special UIDs (e.g., root with UID 0)</li>
+                </ul>
+                </p>
+                
+                <p><strong>3. Privilege Escalation:</strong>
+                <ul>
+                    <li><strong>Vertical:</strong> Temporary elevation of privileges (e.g., sudo in Unix, UAC in Windows)</li>
+                    <li><strong>Horizontal:</strong> Accessing resources of another user at same privilege level</li>
+                    <li>Proper privilege escalation requires authentication and auditing</li>
+                    <li>Principle of least privilege: processes run with minimum necessary privileges</li>
+                </ul>
+                </p>
+                
+                <p><strong>4. Memory Protection:</strong>
+                <ul>
+                    <li>Each process has isolated address space via virtual memory</li>
+                    <li>Memory management unit (MMU) enforces address translation and protection</li>
+                    <li>Prevents processes from accessing each other's memory or OS memory</li>
+                </ul>
+                </p>
+                
+                <p><strong>5. File System Protection:</strong>
+                <ul>
+                    <li>Access control lists (ACLs) or permission bits (read/write/execute for owner/group/others)</li>
+                    <li>Mandatory Access Control (MAC) in high-security systems (e.g., SELinux)</li>
+                </ul>
+                </p>
+                
+                <p><strong>6. Authentication and Authorization:</strong>
+                <ul>
+                    <li>Authentication verifies user identity (passwords, biometrics, tokens)</li>
+                    <li>Authorization determines what authenticated users can do</li>
+                </ul>
+                </p>
+                
+                <p><strong>Interplay of Mechanisms:</strong> When a user runs a program:
+                <ol>
+                    <li>User authenticates with credentials</li>
+                    <li>OS creates process with user's UID/GID</li>
+                    <li>Process runs in user mode with restricted privileges</li>
+                    <li>If program needs privileged operation, it makes system call</li>
+                    <li>OS switches to kernel mode, verifies authorization, performs operation</li>
+                    <li>OS switches back to user mode, returns control to program</li>
+                </ol>
+                This layered approach minimizes damage from compromised applications and contains errors.</p>
+            </div>
+            
+            <!-- Essay Question 5 -->
+            <div class="essay-question">
+                Question 5: Evaluate the evolution of computing environments. Explain how operating systems have adapted from traditional single-user systems to distributed, mobile, and cloud computing architectures.
+            </div>
+            <div class="essay-answer">
+                <p>Operating systems have continuously evolved to support changing computing environments:</p>
+                
+                <p><strong>1. Traditional Single-User Systems (1970s-1980s):</strong>
+                <ul>
+                    <li>Examples: MS-DOS, early Mac OS</li>
+                    <li>Focus: Simple resource management for one user</li>
+                    <li>Limited or no protection between processes</li>
+                    <li>Minimal networking support</li>
+                </ul>
+                </p>
+                
+                <p><strong>2. Multi-User Timesharing Systems (1970s-present):</strong>
+                <ul>
+                    <li>Examples: UNIX, VMS, modern Linux/Windows servers</li>
+                    <li>Focus: Resource sharing among multiple users</li>
+                    <li>Sophisticated protection and security mechanisms</li>
+                    <li>Advanced process scheduling and virtual memory</li>
+                </ul>
+                </p>
+                
+                <p><strong>3. Personal Computing (1980s-2000s):</strong>
+                <ul>
+                    <li>Examples: Windows 95/XP, macOS</li>
+                    <li>Focus: User-friendly interfaces and application support</li>
+                    <li>Preemptive multitasking and protected memory</li>
+                    <li>Plug-and-play hardware support</li>
+                </ul>
+                </p>
+                
+                <p><strong>4. Distributed Systems (1990s-present):</strong>
+                <ul>
+                    <li>Examples: Network OS, distributed file systems</li>
+                    <li>Focus: Resource sharing across networked computers</li>
+                    <li>OS adaptations: Network transparency, remote procedure calls, distributed scheduling</li>
+                    <li>Middleware layer between OS and applications</li>
+                </ul>
+                </p>
+                
+                <p><strong>5. Mobile Computing (2000s-present):</strong>
+                <ul>
+                    <li>Examples: Android, iOS</li>
+                    <li>Focus: Power efficiency, touch interfaces, sensors, connectivity</li>
+                    <li>Adaptations: Power-aware scheduling, flash-optimized file systems, security sandboxing</li>
+                    <li>App store model with controlled execution environment</li>
+                </ul>
+                </p>
+                
+                <p><strong>6. Cloud Computing (2010s-present):</strong>
+                <ul>
+                    <li>Examples: AWS, Azure, Google Cloud platforms</li>
+                    <li>Focus: Virtualization, scalability, multi-tenancy, elasticity</li>
+                    <li>Key OS adaptations:
+                        <ul>
+                            <li><strong>Hypervisors (VMMs):</strong> Manage virtual machines with strong isolation</li>
+                            <li><strong>Containerization:</strong> Lightweight virtualization (Docker, Kubernetes)</li>
+                            <li><strong>Resource Orchestration:</strong> Dynamic allocation across physical hosts</li>
+                            <li><strong>Distributed Storage:</strong> Fault-tolerant, scalable file systems</li>
+                        </ul>
+                    </li>
+                    <li>Traditional OS concepts extended: Process → Container/VM, Single machine → Cluster, Local storage → Distributed storage</li>
+                </ul>
+                </p>
+                
+                <p><strong>7. Edge/IoT Computing (Emerging):</strong>
+                <ul>
+                    <li>Examples: Real-time OS for IoT, edge computing platforms</li>
+                    <li>Focus: Low latency, intermittent connectivity, resource constraints</li>
+                    <li>Adaptations: Minimal kernels, real-time scheduling, over-the-air updates</li>
+                </ul>
+                </p>
+                
+                <p><strong>Evolutionary Trends:</strong>
+                <ol>
+                    <li><strong>Abstraction Level:</strong> Higher-level abstractions (containers, serverless)</li>
+                    <li><strong>Scale:</strong> From single CPU to global distributed systems</li>
+                    <li><strong>Resource Management:</strong> From static allocation to dynamic elasticity</li>
+                    <li><strong>Security:</strong> From minimal to comprehensive, multi-layered</li>
+                    <li><strong>Ownership Model:</strong> From owned hardware to shared cloud resources</li>
+                </ol>
+                Modern OSs (and hypervisors) continue to adapt core principles—abstraction, resource management, protection—to increasingly diverse and demanding environments.</p>
+            </div>
+        </div>
+        
+        <!-- MCQ Questions Section -->
+        <div class="section">
+            <h2 class="section-title">Multiple-Choice Questions & Solutions</h2>
+            
+            <div class="mcq-container">
+                <!-- MCQ 1 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">1. The operating system acts as a bridge between:</div>
+                    <div class="mcq-options">
+                        A. CPU and RAM<br>
+                        B. <strong>Hardware and users</strong><br>
+                        C. Compiler and debugger<br>
+                        D. Database and network
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Hardware and users)</div>
+                </div>
+                
+                <!-- MCQ 2 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">2. The kernel of an operating system is:</div>
+                    <div class="mcq-options">
+                        A. The outer shell of the system<br>
+                        B. <strong>The central part that manages system resources</strong><br>
+                        C. A graphical user interface<br>
+                        D. A file management tool
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (The central part that manages system resources)</div>
+                </div>
+                
+                <!-- MCQ 3 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">3. The four main components of a computer system are:</div>
+                    <div class="mcq-options">
+                        A. CPU, users, cache, network<br>
+                        B. <strong>Hardware, operating system, application programs, users</strong><br>
+                        C. Hardware, software, printers, users<br>
+                        D. Memory, CPU, files, keyboard
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Hardware, operating system, application programs, users)</div>
+                </div>
+                
+                <!-- MCQ 4 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">4. Which of the following correctly defines the OS's role as a control program?</div>
+                    <div class="mcq-options">
+                        A. It converts code to machine language<br>
+                        B. <strong>It oversees program execution to avoid interference and errors</strong><br>
+                        C. It complies user programs<br>
+                        D. It performs arithmetic operations
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (It oversees program execution to avoid interference and errors)</div>
+                </div>
+                
+                <!-- MCQ 5 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">5. Interrupts are essential because they:</div>
+                    <div class="mcq-options">
+                        A. Allow a process to execute continuously<br>
+                        B. <strong>Enable the CPU to respond to external or internal events</strong><br>
+                        C. Prevent the CPU from executing instructions<br>
+                        D. Disable hardware controllers
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Enable the CPU to respond to external or internal events)</div>
+                </div>
+                
+                <!-- MCQ 6 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">6. When a device finishes its operation, it signals the CPU by:</div>
+                    <div class="mcq-options">
+                        A. Polling<br>
+                        B. <strong>Interrupt request</strong><br>
+                        C. Memory fetch<br>
+                        D. Context switch
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Interrupt request)</div>
+                </div>
+                
+                <!-- MCQ 7 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">7. The storage hierarchy arranges memory according to:</div>
+                    <div class="mcq-options">
+                        A. File system structure<br>
+                        B. <strong>Speed, cost, and volatility</strong><br>
+                        C. Device driver type<br>
+                        D. Network topology
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Speed, cost, and volatility)</div>
+                </div>
+                
+                <!-- MCQ 8 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">8. Which storage type is volatile?</div>
+                    <div class="mcq-options">
+                        A. Magnetic disk<br>
+                        B. Flash memory<br>
+                        C. <strong>DRAM</strong><br>
+                        D. Optical disk
+                    </div>
+                    <div class="correct-answer">Correct Answer: C (DRAM)</div>
+                </div>
+                
+                <!-- MCQ 9 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">9. The von Neumann architecture is based on:</div>
+                    <div class="mcq-options">
+                        A. Separate data and instruction memories<br>
+                        B. <strong>A single memory for data and instructions</strong><br>
+                        C. Multiple control units<br>
+                        D. Hardware-only scheduling
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (A single memory for data and instructions)</div>
+                </div>
+                
+                <!-- MCQ 10 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">10. Direct Memory Access (DMA) improves efficiency by:</div>
+                    <div class="mcq-options">
+                        A. Replacing main memory<br>
+                        B. <strong>Allowing devices to transfer data directly to memory without CPU involvement</strong><br>
+                        C. Slowing down I/O processing<br>
+                        D. Reducing main-memory capacity
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Allowing devices to transfer data directly to memory without CPU involvement)</div>
+                </div>
+                
+                <!-- MCQ 11 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">11. Asymmetric multiprocessing differs from symmetric multiprocessing because:</div>
+                    <div class="mcq-options">
+                        A. All processors execute identical tasks<br>
+                        B. <strong>Each processor is assigned specific tasks</strong><br>
+                        C. The system uses only one CPU<br>
+                        D. It requires no OS coordination
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Each processor is assigned specific tasks)</div>
+                </div>
+                
+                <!-- MCQ 12 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">12. The bootstrap program is responsible for:</div>
+                    <div class="mcq-options">
+                        A. Formatting the disk<br>
+                        B. <strong>Initializing hardware and loading the kernel</strong><br>
+                        C. Managing user accounts<br>
+                        D. Compiling source code
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Initializing hardware and loading the kernel)</div>
+                </div>
+                
+                <!-- MCQ 13 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">13. Virtual memory allows a process to:</div>
+                    <div class="mcq-options">
+                        A. <strong>Execute without being fully loaded into main memory</strong><br>
+                        B. Bypass the CPU scheduler<br>
+                        C. Eliminate I/O operations<br>
+                        D. Increase physical memory
+                    </div>
+                    <div class="correct-answer">Correct Answer: A (Execute without being fully loaded into main memory)</div>
+                </div>
+                
+                <!-- MCQ 14 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">14. Dual-mode operation ensures system security by:</div>
+                    <div class="mcq-options">
+                        A. <strong>Restricting kernel access to privileged instructions</strong><br>
+                        B. Allowing all users full hardware access<br>
+                        C. Increasing CPU speed<br>
+                        D. Eliminating the need for interrupts
+                    </div>
+                    <div class="correct-answer">Correct Answer: A (Restricting kernel access to privileged instructions)</div>
+                </div>
+                
+                <!-- MCQ 15 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">15. The primary function of the process scheduler is to:</div>
+                    <div class="mcq-options">
+                        A. Translate high-level languages<br>
+                        B. <strong>Decide which process runs next</strong><br>
+                        C. Manage hard-disk partitions<br>
+                        D. Detect memory errors
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Decide which process runs next)</div>
+                </div>
+                
+                <!-- MCQ 16 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">16. Caching improves performance by:</div>
+                    <div class="mcq-options">
+                        A. Deleting redundant data<br>
+                        B. <strong>Storing frequently used data in faster memory</strong><br>
+                        C. Compressing files<br>
+                        D. Managing power consumption
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Storing frequently used data in faster memory)</div>
+                </div>
+                
+                <!-- MCQ 17 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">17. Cache coherency is particularly important in:</div>
+                    <div class="mcq-options">
+                        A. Single-processor systems<br>
+                        B. <strong>Multiprocessor or distributed systems</strong><br>
+                        C. Batch processing<br>
+                        D. Embedded systems
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Multiprocessor or distributed systems)</div>
+                </div>
+                
+                <!-- MCQ 18 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">18. Protection in operating systems is best described as:</div>
+                    <div class="mcq-options">
+                        A. Data backup management<br>
+                        B. <strong>Controlling access to system resources</strong><br>
+                        C. Error correction in files<br>
+                        D. Power-supply monitoring
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Controlling access to system resources)</div>
+                </div>
+                
+                <!-- MCQ 19 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">19. Security measures primarily focus on:</div>
+                    <div class="mcq-options">
+                        A. Optimizing cache replacement<br>
+                        B. <strong>Defending against internal and external threats</strong><br>
+                        C. Organizing user directories<br>
+                        D. Speeding up communication
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Defending against internal and external threats)</div>
+                </div>
+                
+                <!-- MCQ 20 -->
+                <div class="mcq-card">
+                    <div class="mcq-question">20. In cloud computing, the OS provides virtualization support through:</div>
+                    <div class="mcq-options">
+                        A. Firewalls and anti-virus software<br>
+                        B. <strong>Virtual Machine Monitors (VMMs) and resource isolation</strong><br>
+                        C. Local compilers<br>
+                        D. Physical hardware controllers
+                    </div>
+                    <div class="correct-answer">Correct Answer: B (Virtual Machine Monitors (VMMs) and resource isolation)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Operating Systems - Sheet #2 Solutions By / Gazaliano Web | 2025/2026 </p>
+    </div>
+</div>
+</body>
+
+</html>
